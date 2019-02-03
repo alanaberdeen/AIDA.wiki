@@ -25,7 +25,7 @@ Circles are added to the currently active annotation layer on mouse clicks. The 
 > Shortcut key: C
 
 ## Rectangle
-The **Rectangle Tool** is commonly used to define regions of interest or bounding boxes around objects in an image. Click and drag to define the size of the shape. The anchor points can then be manually adjusted using the [Node Tool](https://github.com/alanaberdeen/AIDA/wiki/Tools#node). 
+The **Rectangle Tool** is commonly used to define regions of interest or bounding boxes around objects in an image. Click and drag to define the size of the shape. The anchor points can then be manually adjusted using the [Node Tool](https://github.com/alanaberdeen/AIDA/wiki/Interactive-Tools#node). 
 
 > Shortcut key: R
 
@@ -36,7 +36,7 @@ The path is smoothed after each anchor point is added.
 > Shortcut key: P
 
 ## Pencil
-The **Pencil Tool** is use to draw free-hand paths. As you draw, nodes are automatically created. To finish drawing the path release the mouse. To draw a closed path, release the mouse close to the first node in the path. After the path is drawn, it can be adjusted with the Node Tool. 
+The **Pencil Tool** is use to draw free-hand paths. As you draw, nodes are automatically created. To finish drawing the path release the mouse. To draw a closed path, release the mouse close to the first node in the path. After the path is drawn, it can be adjusted with the [Node Tool](https://github.com/alanaberdeen/AIDA/wiki/Interactive-Tools#node). 
 
 > Shortcut key: M
 
