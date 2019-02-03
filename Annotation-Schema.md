@@ -1,5 +1,5 @@
-# Annotation Data
-Annotation data is stored as a json file. 
+# Annotation Schema
+Annotation data is stored as a json file with the following format. 
 
 ## Structure
 For now, the schema is restrained to a simple case -  the annotation markup in a single image. The data is stored hierarchically in the following structure, each of the parts can be explored in detail below:
