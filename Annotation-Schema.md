@@ -30,7 +30,7 @@ An object describing a layer in the project. It is often useful to separate diff
 |----------|--------|----------|----------------------------------------------------|
 |name      |`string`| false    |A descriptive name for the layer.                   |
 |opacity   |`number`| false    |The opacity of the layer as a value between 0 and 1.|
-|items     |`array` | true     |An array of [`item`]((https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#Item) objects.|  
+|items     |`array` | true     |An array of [`item`](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#Item) objects.|  
 
 ### Item
 The annotation item.  This object describes a mark in the annotation project. There are some properties that are common between all item types and further additional properties that are dependent on the item type.
