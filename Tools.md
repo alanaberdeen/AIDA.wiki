@@ -25,7 +25,7 @@ Circles are added to the currently active annotation layer on mouse clicks. The 
 > Shortcut key: C
 
 ## Rectangle
-The **Rectangle Tool** is commonly used to define regions of interest or bounding boxes around objects in an image. Click and drag to define the size of the shape. The anchor points can then be manually adjusted using the Node Tool. 
+The **Rectangle Tool** is commonly used to define regions of interest or bounding boxes around objects in an image. Click and drag to define the size of the shape. The anchor points can then be manually adjusted using the [Node Tool](https://github.com/alanaberdeen/AIDA/wiki/Tools#node). 
 
 > Shortcut key: R
 
