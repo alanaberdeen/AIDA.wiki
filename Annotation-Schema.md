@@ -21,7 +21,7 @@ The top level object that holds all the items contained in the annotation projec
 | Property | Type   | Required | Details                                      | 
 |----------|--------|----------|----------------------------------------------|
 |name      |`string`| false    |A descriptive name for the annotation project.|
-|layers    |`array` | true     |An array of `layer` objects.                  |
+|layers    |`array` | true     |An array of [`layer`](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#Layer) objects.|
 
 ### Layer
 An object describing a layer in the project. It is often useful to separate different parts of image annotation into groups that can be independently controlled in the view.
@@ -30,15 +30,15 @@ An object describing a layer in the project. It is often useful to separate diff
 |----------|--------|----------|----------------------------------------------------|
 |name      |`string`| false    |A descriptive name for the layer.                   |
 |opacity   |`number`| false    |The opacity of the layer as a value between 0 and 1.|
-|items     |`array` | true     |An array of `item` objects.                         |  
+|items     |`array` | true     |An array of [`item`]((https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#Item) objects.|  
 
 ### Item
-The annotation item.  This object describes a mark in the annotation project. There are some properties that are common between all item types and further properties that are dependent on the item type.
+The annotation item.  This object describes a mark in the annotation project. There are some properties that are common between all item types and further additional properties that are dependent on the item type.
  
 There are three different types of item: 
-1. rectangle
-2. circle
-3. path  
+1. [rectangle](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#Rectangle)
+2. [circle](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#Circle)
+3. [path](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#Path)  
 
 | Property | Type   | Required | Details                                                     | 
 |----------|--------|----------|-------------------------------------------------------------|
