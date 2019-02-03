@@ -1,0 +1,89 @@
+# Annotation Data
+Annotation data is stored as a json file. 
+
+## Structure
+For now, the schema is restrained to a simple case -  the annotation markup in a single image. The data is stored hierarchically in the following structure, each of the parts can be explored in detail below:
+ 
+* annotation 
+  * layers
+    * layer
+      * items
+        * rectangle
+        * circle
+        * path
+          * segments
+            * segment
+
+### Annotation
+The top level object that holds all the items contained in the annotation project.
+
+| Property | Type   | Required | Details                                      | 
+|----------|--------|----------|----------------------------------------------|
+|name      |`string`| false    |A descriptive name for the annotation project.|
+|layers    |`array` | true     |An array of `layer` objects.                  |
+
+### Layer
+An object describing a layer in the project. It is often useful to separate different parts of image annotation into groups that can be independently controlled in the view.
+
+| Property | Type   | Required | Details                                            | 
+|----------|--------|----------|----------------------------------------------------|
+|name      |`string`| false    |A descriptive name for the layer.                   |
+|opacity   |`number`| false    |The opacity of the layer as a value between 0 and 1.|
+|items     |`array` | true     |An array of `item` objects.                         |  
+
+### Item
+The annotation item.  This object describes a mark in the annotation project. There are some properties that are common between all item types and further properties that are dependent on the item type.
+ 
+There are three different types of item: 
+1. rectangle
+2. circle
+3. path  
+
+| Property | Type   | Required | Details                                                     | 
+|----------|--------|----------|-------------------------------------------------------------|
+|class     |`string`| false    |The item's class. An alternative to layer for grouping items.|
+|type      |`string`| true     |The item type. This defines how the item will be drawn. There are currently three different options; rectangle, circle, path.|
+ 
+### Rectangle
+A rectangular item. Commonly used to describe a region of interest or the bounding box around a particular element. The properties defined below are **additional to those defined for the base item object**.
+
+| Property | Type   | Required | Details            | 
+|----------|--------|----------|--------------------|
+|x         |`number`| true     |The left coordinate.|
+|y         |`number`| true     |The top coordinate. |
+|width     |`number`| true     |The item width.     |
+|height    |`number`| true     |The item height.    |
+
+### Circle
+A circular item. The properties defined below are **additional to those defined for the base item object**. 
+
+| Property | Type   | Required | Details                       | 
+|----------|--------|----------|-------------------------------|
+|center    |`point` | true     |The center point of the circle.|
+|radius    |`number`| true     |The radius of the circle.      |
+
+## Path
+A path item. The path is the most flexible annotation item, it is defined by a sequence of segments: points and handles that define the shape of the path. The properties defined below are additional to those in the base item.
+
+| Property | Type    | Required | Details                                         | 
+|----------|---------|----------|-------------------------------------------------|
+|segments  |`array`  | true     |An array of segment objects that define the path.|
+|closed    |`boolean`| false    |Specifies whether the path is closed. A closed path has the first and last segments connected. Defaults to false.|
+|segments  |`array`  | true     |An array of segment objects that define the path.|
+
+### Segment
+The points through which the path object passes. Each segment has an anchorPoint and **optional** handleIn and handleOut that describe the tangents to the path at either side of the anchor. 
+
+| Property | Type    | Required | Details                                         | 
+|----------|---------|----------|-------------------------------------------------|
+|point     |`point`  | true     |The anchor point of the segment.                 |
+|handleIn  |`point`  | false    |The handle point relative to the anchor point of the segment that describes the inward segment tangent.|
+|handleOut |`point`  | false    |The handle point relative to the anchor point of the segment that describes the outward segment tangent.|
+
+### Point
+The point object represents a coordinate position in the two dimensional space.
+
+| Property | Type   | Required | Details            | 
+|----------|--------|----------|--------------------|
+|x         |`number`| true     |The left coordinate.|
+|y         |`number`| true     |The top coordinate. |
