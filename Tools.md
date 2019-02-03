@@ -40,5 +40,8 @@ The **Pencil Tool** is use to draw free-hand paths. As you draw, nodes are autom
 
 > Shortcut key: M
 
+## Polygon
+The **Polygon Tool** creates a closed polygon path with sharp corners.
+
 ## Delete
 The **Delete Tool** is used to delete objects via clicking on them. Objects are removed from the annotation markup project. 
