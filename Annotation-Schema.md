@@ -6,13 +6,14 @@ For now, the schema is restrained to a simple case -  the annotation markup in a
  
 * [annotation](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#Annotation) 
   * layers
-    * layer
+    * [layer](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#Layer)
       * items
-        * rectangle
-        * circle
-        * path
+        * [rectangle](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#Rectangle)
+        * [circle](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#Circle)
+        * [path](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#Path)
           * segments
-            * segment
+            * [segment](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#Segment)
+              * [point](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#Point)
 
 ### Annotation
 The top level object that holds all the items contained in the annotation project.
