@@ -74,7 +74,7 @@ An overlay item. This items is used to overlay another deepZoom image on-top of 
 |type      |`string`| true     |The overlay file type. For example 'dzi'.           |
 
 ### Path
-A path item. The path is the most flexible annotation item, it is defined by a sequence of segments: points and handles that define the shape of the path. The properties defined below are additional to those in the base item.
+A path item. The path is the most flexible annotation item, it is defined by a sequence of segments: points and handles that define the shape of the path. The properties defined below are **additional to those in the base item object.**
 
 | Property | Type    | Required | Details                                         | 
 |----------|---------|----------|-------------------------------------------------|
