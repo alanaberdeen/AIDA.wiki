@@ -10,6 +10,7 @@ For now, the schema is restrained to a simple case -  the annotation markup in a
       * items
         * [rectangle](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#Rectangle)
         * [circle](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#Circle)
+        * [overlay](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#Overlay)
         * [path](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#Path)
           * segments
             * [segment](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#Segment)
@@ -35,15 +36,16 @@ An object describing a layer in the project. It is often useful to separate diff
 ### Item
 The annotation item.  This object describes a mark in the annotation project. There are some properties that are common between all item types and further additional properties that are dependent on the item type.
  
-There are three different types of item: 
+There are four different types of item: 
 1. [rectangle](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#Rectangle)
 2. [circle](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#Circle)
-3. [path](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#Path)  
+3. [overlay](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#Overlay)
+4. [path](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#Path) 
 
 | Property | Type   | Required | Details                                                     | 
 |----------|--------|----------|-------------------------------------------------------------|
 |class     |`string`| false    |The item's class. An alternative to layer for grouping items.|
-|type      |`string`| true     |The item type. This defines how the item will be drawn. There are currently three different options; rectangle, circle, path.|
+|type      |`string`| true     |The item type. This defines how the item will be drawn.      |
  
 ### Rectangle
 A rectangular item. Commonly used to describe a region of interest or the bounding box around a particular element. The properties defined below are **additional to those defined for the base item object**.
@@ -63,7 +65,15 @@ A circular item. The properties defined below are **additional to those defined 
 |center    |`point` | true     |The center point of the circle.|
 |radius    |`number`| true     |The radius of the circle.      |
 
-## Path
+### Overlay
+An overlay item. This items is used to overlay another deepZoom image on-top of the base image. Useful for segmentation masks. The properties defined below are **additional to those defined for the base item object**. 
+
+| Property | Type   | Required | Details                                            | 
+|----------|--------|----------|----------------------------------------------------|
+|source    |`string`| true     |The url source to fetch the overlay image file from.|
+|type      |`string`| true     |The overlay file type. For example 'dzi'.           |
+
+### Path
 A path item. The path is the most flexible annotation item, it is defined by a sequence of segments: points and handles that define the shape of the path. The properties defined below are additional to those in the base item.
 
 | Property | Type    | Required | Details                                         | 
