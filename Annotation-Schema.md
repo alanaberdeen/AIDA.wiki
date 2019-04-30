@@ -27,11 +27,13 @@ The top level object that holds all the items contained in the annotation projec
 ### Layer
 An object describing a layer in the project. It is often useful to separate different parts of image annotation into groups that can be independently controlled in the view.
 
-| Property | Type   | Required | Details                                            | 
-|----------|--------|----------|----------------------------------------------------|
-|name      |`string`| false    |A descriptive name for the layer.                   |
-|opacity   |`number`| false    |The opacity of the layer as a value between 0 and 1.|
-|items     |`array` | true     |An array of [`item`](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#Item) objects.|  
+| Property | Type    | Required | Details                                                 | 
+|----------|---------|----------|---------------------------------------------------------|
+|items     |`array`  | true     |An array of [`item`](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#Item) objects.|
+|name      |`string` | false    |A descriptive name for the layer.                        |
+|opacity   |`number` | false    |The opacity of the layer as a value between 0 and 1.     |
+|type      |`string` | false    |`overlay` if layer contains an image, otherwise `paths`. |
+
 
 ### Item
 The annotation item.  This object describes a mark in the annotation project. There are some properties that are common between all item types and further additional properties that are dependent on the item type.
@@ -71,7 +73,7 @@ An overlay item. This items is used to overlay another deepZoom image on-top of 
 | Property | Type   | Required | Details                                            | 
 |----------|--------|----------|----------------------------------------------------|
 |source    |`string`| true     |The url source to fetch the overlay image file from.|
-|type      |`string`| true     |The overlay file type. For example 'dzi'.           |
+|fileType  |`string`| true     |The overlay file type. For example `dzi`.           |
 
 ### Path
 A path item. The path is the most flexible annotation item, it is defined by a sequence of segments: points and handles that define the shape of the path. The properties defined below are **additional to those in the base item object.**
