@@ -2,7 +2,17 @@
 This code comes pre-built AIDA application and a skeleton nodeJS backend to run AIDA locally.
 
 ## Requirements 
-The only requirement is nodeJS (> v8.0) and npm, download both from the [nodeJS website](https://nodejs.org/en/)
+The only requirement is nodeJS (> v8.0) and npm, download both from the [nodeJS website](https://nodejs.org/en/).
+
+### Ubuntu
+
+You can install `node.js` and `npm` using snap, 
+
+```
+sudo snap install node --classic --channel=12
+```
+
+where `channel` is the major version
 
 ## Getting Started 
 A built and built version of the local application is included with the source code in the /dist directory. To begin using AIDA locally:
