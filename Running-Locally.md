@@ -28,6 +28,21 @@ A built and built version of the local application is included with the source c
 ## Adding Your Own Images  
 When the local application runs, it will check the `/dist/data/images` directory for any images. Appropriate image files are saved to a list and written to `/dist/data/images.json`.
 
+### Using ndpi images
+You need to conver the images to .dzi format. For that, you need [vips](https://github.com/libvips/libvips). E.g., in Ubuntu,
+
+```
+sudo apt install libvips-tools
+```
+
+Then, you can convert a file with
+
+```
+vips dzsave file.ndpi ~/Software/AIDA/dist/data/images/file
+```
+
+This will create file `~/Software/AIDA/dist/data/images/file.dzi` and directory `~/Software/AIDA/dist/data/images/file_files`.
+
 ### Using DeepZoom Images 
 To serve DeepZoom images locally, copy both the `foo.dzi` file and `foo_files` directory to `/dist/data/images`.
 
