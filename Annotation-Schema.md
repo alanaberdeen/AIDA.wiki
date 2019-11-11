@@ -85,18 +85,22 @@ A path item. The path is the most flexible annotation item, it is defined by a s
 |segments  |`array`  | true     |An array of segment objects that define the path.|
 
 ### Segment
-The points through which the path object passes. Each segment has an anchorPoint and **optional** handleIn and handleOut that describe the tangents to the path at either side of the anchor. 
+The points through which the path object passes. Each segment has an anchorPoint and **optional** handleIn and handleOut that describe the tangents to the path at either side of the anchor. A segment can be specified as an `object` or an `array`. For large files with many path items array serialisation is recommended. 
 
-| Property | Type    | Required | Details                                         | 
+`[point[, handleIn[, handleOut]]]`
+
+|          | Type    | Required | Details                                         | 
 |----------|---------|----------|-------------------------------------------------|
 |point     |`point`  | true     |The anchor point of the segment.                 |
 |handleIn  |`point`  | false    |The handle point relative to the anchor point of the segment that describes the inward segment tangent.|
 |handleOut |`point`  | false    |The handle point relative to the anchor point of the segment that describes the outward segment tangent.|
 
 ### Point
-The point object represents a coordinate position in the two dimensional space.
+The point object represents a coordinate position in the two dimensional space. A point can be specified as an `object` or an `array`. For large files with many path items array serialisation is recommended. 
 
-| Property | Type   | Required | Details            | 
+`[x, y]`
+
+|          | Type   | Required | Details            | 
 |----------|--------|----------|--------------------|
 |x         |`number`| true     |The left coordinate.|
 |y         |`number`| true     |The top coordinate. |
