@@ -82,10 +82,9 @@ A path item. The path is the most flexible annotation item, it is defined by a s
 |----------|---------|----------|-------------------------------------------------|
 |segments  |`array`  | true     |An array of segment objects that define the path.|
 |closed    |`boolean`| false    |Specifies whether the path is closed. A closed path has the first and last segments connected. Defaults to false.|
-|segments  |`array`  | true     |An array of segment objects that define the path.|
 
 ### Segment
-The points through which the path object passes. Each segment has an anchorPoint and **optional** handleIn and handleOut that describe the tangents to the path at either side of the anchor. A segment can be specified as an `object` or an `array`. For large files with many path items array serialisation is recommended. 
+The points through which the path object passes. Each segment has an anchorPoint and **optional** handleIn and/or handleOut that describe the tangents to the path at either side of the anchor. A segment can be specified as an `object` or an `array`. Array serialisation is recommended. 
 
 `[point[, handleIn[, handleOut]]]`
 
@@ -96,7 +95,7 @@ The points through which the path object passes. Each segment has an anchorPoint
 |handleOut |`point`  | false    |The handle point relative to the anchor point of the segment that describes the outward segment tangent.|
 
 ### Point
-The point object represents a coordinate position in the two dimensional space. A point can be specified as an `object` or an `array`. For large files with many path items array serialisation is recommended. 
+The point object represents a coordinate position in the two dimensional space. A point can be specified as an `object` or an `array`. Array serialisation is recommended. 
 
 `[x, y]`
 
