@@ -3,7 +3,8 @@ Annotation data is stored as a json file with the following format.
 
 ## Structure
 For now, the schema is restrained to a simple case -  the annotation markup in a single image. The data is stored hierarchically in the following structure, each of the parts can be explored in detail below:
- 
+
+* [header](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#Header) 
 * [annotation](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#Annotation) 
   * layers
     * [layer](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#Layer)
@@ -15,6 +16,15 @@ For now, the schema is restrained to a simple case -  the annotation markup in a
           * segments
             * [segment](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#Segment)
               * [point](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#Point)
+
+### Header
+Meta information about the annotation file.
+
+| Property | Type   | Required | Details                                              | 
+|----------|--------|----------|------------------------------------------------------|
+|version   |`number`| true     |Annotation schema version                             |
+|timestamp |`number`| true     |Timestamp specifying when annotation file was created |
+
 
 ### Annotation
 The top level object that holds all the items contained in the annotation project.
