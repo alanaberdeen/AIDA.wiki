@@ -16,14 +16,14 @@ This is a working standard - feedback and contributions are welcomed!
 
 For now, the schema is restrained to a simple case -  the annotation markup in a single image. The data is stored in a JSON structure: each property can be explored in detail below:
 
-* [header](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#Header)
-* [annotation](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#Annotation)
+* [header](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema-v0.2#Header)
+* [annotation](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema-v0.2#Annotation)
   * layers
-    * [layer](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#Layer)
+    * [layer](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema-v0.2#Layer)
       * features
-        * [feature](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#Feature)
-          * [geometry](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#Geometry)
-          * [properties](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#Properties)
+        * [feature](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema-v0.2#Feature)
+          * [geometry](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema-v0.2#Geometry)
+          * [properties](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema-v0.2#Properties)
 
 ### Header
 
@@ -42,7 +42,7 @@ The top level object annotation object.
 
 | Property    | Type    | Required | Details                                                                           |
 |-------------|---------|----------|-----------------------------------------------                                    |
-|layers       |`array`  | true     | An array of [`layer`](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#Layer) objects.|
+|layers       |`array`  | true     | An array of [`layer`](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema-v0.2#Layer) objects.|
 |name         |`string` | false    | A descriptive name for the annotation project.                                    |
 
 ### Layer
@@ -51,13 +51,13 @@ Often useful to separate different annotation features into groups that can be i
 
 | Property   | Type    | Required | Details                                                                            |
 |------------|---------|----------|------------------------------------------------------------------------------------|
-|features    |`array`  | true     | An array of [`feature`](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#Feature) objects.|
+|features    |`array`  | true     | An array of [`feature`](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema-v0.2#Feature) objects.|
 |name        |`string` | false    | A descriptive name for the layer.                                                  |
 |opacity     |`number` | false    | The opacity of the layer as a value between 0 and 1.                               |
 
 ### Coordinate
 
-The most basic element: a single number representing a single dimension: `x` or `y` in pixels. It is a postive integer.
+The most basic element: a single number representing a single dimension: `x` or `y` in pixels. It is a positive integer.
 
 > **Note**: should we restrict ourselves to a positive integer number of pixels? Are there use cases where a certain number of decimal places are required? Or where negative values are required?
 
@@ -75,13 +75,13 @@ An array of coordinates in a specific order: `[x, y]`
 Geometries are shapes. All simple geometries consist of a type and an array of coordinates.
 There are six possible geometry types:
 
-1. [Point](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#Point)
-2. [MultiPoint](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#MultiPoint)
-3. [Segement](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#Segement)
-4. [LineString](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#LineString)
-5. [MultiString](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#MultiString)
-6. [Polygon](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#Polygon)
-7. [MultiPolygon](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#MultiPolygon)
+1. [Point](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema-v0.2#Point)
+2. [MultiPoint](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema-v0.2#MultiPoint)
+3. [Segement](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema-v0.2#Segement)
+4. [LineString](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema-v0.2#LineString)
+5. [MultiString](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema-v0.2#MultiString)
+6. [Polygon](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema-v0.2#Polygon)
+7. [MultiPolygon](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema-v0.2#MultiPolygon)
 
 | Property   | Type    | Required | Details                                                                            |
 |------------|-------- |----------|------------------------------------------------------------------------------------|
@@ -106,16 +106,16 @@ An array of positions.
 |type        |`string`| true      | "MultiPoint"  |                                                                    |
 |coordinates |`array` | true      |               | An array of Positions; [[x1, y1], [x2, y2], ...]                   |
 
-#### Segement
+#### Segment
 
 The Segment object represents the points of a LineString. It extends a simple point with **optional** incoming and outgoing handles. This enables easy drawing of smooth Bézier curves.
 
 | Property   | Type    | Required | Value         | Details                                                            |
 |------------|---------|----------|---------------|--------------------------------------------------------------------|
-|type        |`string` | true     | "Segement"    |                                                                    |
+|type        |`string` | true     | "Segment"    |                                                                    |
 |coordinates |`array`  | true     |               | An nested array of Positions; [anchor, handleIn, handleOut]  |
 
-> NOTE: adding our own custom Geometry Type [explicitly goes against the geoJSON spec](https://tools.ietf.org/html/rfc7946#section-7). What's the best way to manage this? Is there a better way to include smooth curves in the schema without defying the specification? It seems unlikley that we'll be able comply with full geoJSON compatibility, is it a worthwhile aim?
+> NOTE: adding our own custom Geometry Type [explicitly goes against the geoJSON spec](https://tools.ietf.org/html/rfc7946#section-7). What's the best way to manage this? Is there a better way to include smooth curves in the schema without defying the specification? It seems unlikely that we'll be able comply with full geoJSON compatibility, is it a worthwhile aim?
 
 #### LineString
 
@@ -170,9 +170,9 @@ The first coordinate is repeated at the end of each ring.
 |type        |`string` | true     | "MultiPolygon"|                                                                    |
 |coordinates |`array`  | true     |               | An array of Polygon coordinate arrays.                             |
 
-> NOTE: we have ommitted GeometryCollections as defined in the geoJSON spec. [An Appendix to the spec raises the issue of interoperability](https://tools.ietf.org/html/rfc7946#appendix-B.2):
+> NOTE: we have omitted GeometryCollections as defined in the geoJSON spec. [An Appendix to the spec raises the issue of interoperability](https://tools.ietf.org/html/rfc7946#appendix-B.2):
 >
-> > Interoperability concerns of GeometryCollections are noted. Theseobjects should be used sparingly (see Section 3.1.8).
+> > Interoperability concerns of GeometryCollections are noted. These objects should be used sparingly (see Section 3.1.8).
 >
 > As we have Layers they do not appear to be necessary for this schema.
 
@@ -201,7 +201,7 @@ Some common useful properties:
 |modelID     |`string` | false    | A unique hash (of model architecture/weights) that identifies the model that generated this feature.|
 |strokeColor |`string` | false    | Hex color; #RRGGBBAA                                                               |
 |title       |`string` | false    | A title to show when this feature is clicked or hovered over.                      |
-|validations |`array`  | false    | An array of [`validation`](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema#Validation) objects.|
+|validations |`array`  | false    | An array of [`validation`](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema-v0.2#Validation) objects.|
 
 ### Validation
 
