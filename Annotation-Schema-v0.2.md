@@ -77,7 +77,7 @@ There are six possible geometry types:
 
 1. [Point](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema-v0.2#Point)
 2. [MultiPoint](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema-v0.2#MultiPoint)
-3. [Segement](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema-v0.2#Segement)
+3. [Segment](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema-v0.2#Segment)
 4. [LineString](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema-v0.2#LineString)
 5. [MultiString](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema-v0.2#MultiString)
 6. [Polygon](https://github.com/alanaberdeen/AIDA/wiki/Annotation-Schema-v0.2#Polygon)
